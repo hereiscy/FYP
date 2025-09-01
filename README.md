@@ -1,88 +1,61 @@
-### Intelligent Malware Detection System
+# Intelligent Malware Detection System
 
-This project provides a **dynamic malware detection system** with both a modern **web interface** and a flexible **command-line interface (CLI)**.  
-It features automatic, scheduled updates of hash signature databases and YARA rules, and supports machine learning-based detection.
+A modern, full-featured malware detection platform with a web interface and CLI tools.  
+Built for fast, intelligent scanning of Windows executables using hash databases, YARA rules, and machine learning.
 
-## Features
+## 🚀 Features
 
-- **Web App**: Upload or drag-and-drop files for scanning, scan by hash, and view system update status.
-- **Automatic Updates**: Background threads keep hash and YARA rule databases up-to-date.
-- **CLI Tools**: Fast hash lookup, directory and ZIP scanning, and ML-based detection.
-- **Manual Update & Logging**: Update databases manually and check logs for troubleshooting.
+- **Web Application**
+  - Upload or drag-and-drop files for instant malware scanning.
+  - Scan files by SHA256/MD5 hash.
+  - View detailed scan results, including:
+    - Hash-based detection (MalwareBazaar signatures)
+    - YARA rule matches
+    - Machine learning verdicts with confidence scores
+    - Raw JSON details for advanced users
+  - Export scan results as JSON.
+  - System status dashboard showing last update times for all detection engines.
+  - Responsive, theme-aware UI (light/dark mode).
 
-## Tools & Environment
+- **Automatic Updates**
+  - Hash signature database and YARA rules update automatically in the background.
+  - Always uses the latest threat intelligence.
 
-- **Python:** 3.10 or newer (tested on 3.10/3.11)
-- **pip:** Python package manager
+- **Command-Line Tools**
+  - Fast hash lookup, directory and ZIP scanning.
+  - ML and YARA detection available from the CLI.
 
+## 🖥️ How to Use
 
-### Special Notes for Dependencies
+1. **Start the Web App**
+   ```
+   python app.py
+   ```
+   - Visit `http://localhost:5000` in your browser.
+   - Upload files or enter hashes to scan.
 
-- **yara-python:**  
-  - On Windows, you may need to install [Microsoft Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) if you encounter build errors.
-  - On Linux/Mac, install YARA and its development headers via your package manager before installing `yara-python`:
-    - Ubuntu: `sudo apt-get install libyara-dev`
-    - Mac: `brew install yara`
-- **python-magic-bin:**  
-  - Used for Windows.  
-  - On Linux/Mac, use `python-magic` and install `libmagic`:
-    - Ubuntu: `sudo apt-get install libmagic1`
-    - Mac: `brew install libmagic`
+2. **Scan from the Command Line**
+   ```
+   python scanner.py --file path/to/file.exe
+   python scanner.py --dir path/to/folder --ext .exe
+   python scanner.py --zip path/to/archive.zip
+   python scanner.py --hash <sha256>
+   ```
+   - Add `--yara` for YARA scanning.
+   - Add `--ml` for machine learning detection.
 
-## Installation 
-- **Install dependencies**:
-    pip install -r requirements.txt
+3. **Manual Database Updates**
+   ```
+   python hash_downloader.py      # Update hash database
+   python yara_downloader.py      # Update YARA rules
+   ```
 
-## Usage
+## 📊 Logs & Status
 
-### 1. **Web Application (Recommended)**
+- All scan results and update logs are saved for troubleshooting and review.
+- The web dashboard shows the health and update status of all detection engines.
 
-Start the web server: python app.py
+---
 
-**Automatic Updates:**  
-- Recent hash DB: every 5 minutes  
-- Full hash DB: every 1 hour  
-- YARA rules: every 24 hours  
-All updates run in the background; the web app remains responsive.
-
-### 2. **Command-Line Interface (CLI)**
-
-You can use scanner.py for fast, scriptable malware scanning:
-
-#### **Scan a file:**
-python scanner.py --file path/to/file.exe 
-
-#### **Scan a directory:**
-python scanner.py --dir path/to/folder --ext .exe 
-
-#### **Scan a ZIP archive:**
-python scanner.py --zip path/to/archive.zip 
-
-#### **Lookup a hash:**
-python scanner.py --hash <sha256>
-
-- Add `--yara` to enable YARA scanning.
-- Add `--ml` to enable machine learning detection.
-- Add `--ext` to specify file extension type.
-
-### 3. **Manual Database Updates**
-
-You can manually update the hash signature database or YARA rules:
-
-#### **Update hash database:**
-python hash_downloader.py
-
-#### **Update YARA rules:**
-python yara_downloader.py
-
-
-### 4. **Logs and Status**
-
-- **csv_import.log**: Details of hash DB imports (when running hash_downloader.py directly).
-- **health.log**: Records successful manual DB updates.
-- **your_log_file.log**: Flask web app logs.
-- **scanner.log**: CLI scan logs.
-- **update_status.json**: Tracks last update times for each component (used by the web app status page).
-
-
-
+**Built for advanced malware analysis, research, and real-world protection.  
+Shareable, extensible, and ready for integration into your workflow.**
