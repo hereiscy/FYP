@@ -7,7 +7,7 @@ Built for fast, intelligent scanning of Windows executables using hash databases
 
 - **Web Application**
   - Upload or drag-and-drop files for instant malware scanning.
-  - Scan files by SHA256/MD5 hash.
+  - Scan files by SHA256 hash.
   - View detailed scan results, including:
     - Hash-based detection (MalwareBazaar signatures)
     - YARA rule matches
@@ -59,3 +59,4 @@ Built for fast, intelligent scanning of Windows executables using hash databases
 
 **Built for advanced malware analysis, research, and real-world protection.  
 Shareable, extensible, and ready for integration into your workflow.**
+
