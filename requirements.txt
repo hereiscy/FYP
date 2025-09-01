@@ -1,0 +1,15 @@
+flask
+requests
+filelock
+python-magic-bin
+pyzipper
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+seaborn
+xgboost
+lightgbm
+pefile
+yara-python

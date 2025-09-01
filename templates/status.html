@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>System Status - Intelligent Malware Detection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent: #B2B0E8;
+      --panel: #fff;
+      --bg-dark: #0b0f14;
+      --bg-light: #f6f8fb;
+      --text-dark: #e6eef6;
+      --text-light: #0b1220;
+      --muted-dark: #b2b0e8cc;
+      --muted-light: #6c6a8a;
+      --shadow: 0 8px 32px rgba(178,176,232,0.18);
+    }
+    [data-theme="dark"] {
+      --bg: var(--bg-dark);
+      --panel: #181a23;
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+    }
+    [data-theme="light"] {
+      --bg: var(--bg-light);
+      --panel: #fff;
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI";
+      min-height:100vh;
+    }
+    .container-max { max-width: 1200px; margin-left: auto; margin-right: auto; }
+    .card {
+      background: var(--panel);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--accent);
+      padding: 2.5rem;
+      max-width: 900px;
+      margin: 2rem auto;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .muted { color: var(--muted); }
+    .logo { height:44px; width:44px; border-radius:12px; }
+    th, td { color: var(--text) !important; }
+    .status-table th, .status-table td { vertical-align: middle; padding: 0.75rem 1rem; }
+    @media (max-width: 900px) {
+      .card { max-width: 98vw; padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="py-4">
+    <nav class="container-max px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img id="statusLogoImg" src="{{ url_for('static', filename='img/virus_dark_mode.png') }}" alt="logo" class="logo" />
+        <span class="text-2xl font-extrabold">Intelligent Malware Detection</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-sm px-3 py-2 rounded-md hover:bg-white/3">Home</a>
+        <button id="statusThemeToggle" class="flex items-center justify-center bg-transparent" style="padding:0.8rem;border:none;">
+          <svg id="statusThemeIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">🖥️ System Status</h2>
+      </div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="status-table w-full text-left">
+          <thead>
+            <tr class="muted">
+              <th>Component</th>
+              <th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for key, value in status_data.items() %}
+            <tr class="border-t border-white/3">
+              <td>
+                {% if key == "hash_full" %}
+                  Full Hash Database
+                {% elif key == "hash_recent" %}
+                  Recent Hash Updates
+                {% elif key == "yara_rules" %}
+                  YARA Rules
+                {% else %}
+                  {{ key|capitalize }}
+                {% endif %}
+              </td>
+              <td>
+                {% if value %}
+                  <span style="color:var(--text)">{{ value[:19].replace('T', ' ') if value and value|length >= 19 else value }}</span>
+                {% else %}
+                  <span style="color:#C94F7C;font-weight:600;">Never</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-5 text-right">
+        <a href="/" class="inline-block px-4 py-2 rounded-md outline-btn">Back to Scanner</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Theme toggle for status page with logo swap
+    (function () {
+      const btn = document.getElementById('statusThemeToggle');
+      const icon = document.getElementById('statusThemeIcon');
+      const logoImg = document.getElementById('statusLogoImg');
+      function setTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        localStorage.setItem('theme', t);
+        if (t === 'dark') {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+          logoImg.src = "{{ url_for('static', filename='img/virus_dark_mode.png') }}";
+        } else {
+          icon.innerHTML = '<path d="M12 3v2m0 14v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0z"/>';
+          logoImg.src = "{{ url_for('static', filename='img/virus_light_mode.png') }}";
+        }
+      }
+      const saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      setTheme(saved);
+      btn.addEventListener('click', () => {
+        const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(now);
+      });
+    })();
+  </script>
+</body>
+</html>

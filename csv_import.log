@@ -1,0 +1,46 @@
+2025-05-07 11:48:43,017 [INFO] Database initialized.
+2025-05-07 11:48:43,018 [INFO] First run detected. Downloading full database...
+2025-05-07 11:48:43,019 [INFO] Downloading from https://bazaar.abuse.ch/export/csv/full/ ...
+2025-05-07 11:51:06,492 [INFO] Download complete.
+2025-05-07 11:51:06,527 [INFO] Extracting: full.csv
+2025-05-07 11:51:48,046 [INFO] Import complete: 914219 inserted, 1 skipped.
+2025-05-07 11:51:48,073 [INFO] Database update finished.
+2025-05-07 11:51:48,076 [ERROR] Health log failed: 'gbk' codec can't encode character '\u2705' in position 29: illegal multibyte sequence
+2025-06-12 01:21:55,761 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 01:21:55,762 [ERROR] Health log failed: 'gbk' codec can't encode character '\u2705' in position 29: illegal multibyte sequence
+2025-06-12 01:25:51,823 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 01:26:15,121 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 01:30:00,634 [ERROR] Failed to process zip/csv: I/O operation on closed file.
+2025-06-12 01:37:10,988 [INFO] Database initialized.
+2025-06-12 01:37:10,988 [INFO] Incremental update. Downloading recent updates...
+2025-06-12 01:37:10,988 [INFO] Downloading from https://bazaar.abuse.ch/export/csv/recent/ ...
+2025-06-12 01:37:11,436 [INFO] Download complete.
+2025-06-12 01:37:11,583 [INFO] Import complete: 1550 inserted, 1 skipped.
+2025-06-12 01:37:11,583 [INFO] Database update finished.
+2025-06-12 02:15:22,239 [INFO] Database initialized.
+2025-06-12 02:15:22,240 [INFO] Incremental update. Downloading recent updates...
+2025-06-12 02:15:36,882 [INFO] Database initialized.
+2025-06-12 02:15:36,882 [INFO] Incremental update. Downloading recent updates...
+2025-06-12 02:18:11,347 [INFO] Database initialized.
+2025-06-12 02:18:11,347 [INFO] Incremental update. Downloading recent updates...
+2025-06-12 02:18:11,347 [INFO] Downloading from https://bazaar.abuse.ch/export/csv/recent/ ...
+2025-06-12 02:18:11,752 [INFO] Download complete.
+2025-06-12 02:19:17,328 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:19:17,329 [ERROR] Health log failed: 'gbk' codec can't encode character '\u2705' in position 29: illegal multibyte sequence
+2025-06-12 02:22:19,113 [ERROR] Failed to process zip/csv: I/O operation on closed file.
+2025-06-12 02:24:50,602 [INFO] Database initialized.
+2025-06-12 02:24:50,602 [INFO] Incremental update. Downloading recent updates...
+2025-06-12 02:24:50,602 [INFO] Downloading from https://bazaar.abuse.ch/export/csv/recent/ ...
+2025-06-12 02:24:51,299 [INFO] Download complete.
+2025-06-12 02:24:51,432 [INFO] Import complete: 1550 inserted, 1 skipped.
+2025-06-12 02:24:51,433 [INFO] Database update finished.
+2025-06-12 02:38:56,397 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:41:00,484 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:41:28,422 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:45:52,227 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:47:23,896 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:49:21,879 [ERROR] Failed to process zip: File is not a zip file
+2025-06-12 02:50:54,431 [ERROR] Failed to process zip: File is not a zip file
+2025-06-30 10:59:31,022 [INFO] Incremental update. Downloading recent updates...
+2025-06-30 10:59:31,023 [INFO] Downloading from https://bazaar.abuse.ch/export/csv/recent/ ...
+2025-06-30 10:59:42,854 [ERROR] Download failed: HTTPSConnectionPool(host='bazaar.abuse.ch', port=443): Max retries exceeded with url: /export/csv/recent/ (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000002490769C6E0>: Failed to resolve 'bazaar.abuse.ch' ([Errno 11001] getaddrinfo failed)"))
