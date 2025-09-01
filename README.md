@@ -1,4 +1,4 @@
-Intelligent Malware Detection System
+### Intelligent Malware Detection System
 
 This project provides a **dynamic malware detection system** with both a modern **web interface** and a flexible **command-line interface (CLI)**.  
 It features automatic, scheduled updates of hash signature databases and YARA rules, and supports machine learning-based detection.
@@ -83,5 +83,6 @@ python yara_downloader.py
 - **your_log_file.log**: Flask web app logs.
 - **scanner.log**: CLI scan logs.
 - **update_status.json**: Tracks last update times for each component (used by the web app status page).
+
 
 
