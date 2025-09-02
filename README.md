@@ -60,3 +60,9 @@ Built for fast, intelligent scanning of Windows executables using hash databases
 **Built for advanced malware analysis, research, and real-world protection.  
 Shareable, extensible, and ready for integration into your workflow.**
 
+
+## 🔍 Malware Detection System Demo
+
+!Demo
+
+This demo showcases key features including hash scanning, file classification, system status updates, and theme toggling.
