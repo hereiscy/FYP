@@ -57,13 +57,11 @@ Built for fast, intelligent scanning of Windows executables using hash databases
 
 ---
 
-**Built for advanced malware analysis, research, and real-world protection.  
-Shareable, extensible, and ready for integration into your workflow.**
-
 
 ## 🔍 Malware Detection System Demo
 
 ![Demo](https://github.com/hereiscy/Malware_Detection/blob/main/Demo.gif?raw=true)
+
 
 
 
