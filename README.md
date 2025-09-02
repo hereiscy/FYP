@@ -65,13 +65,14 @@ Shareable, extensible, and ready for integration into your workflow.**
 
 ## 🔍 Malware Detection System Demo
 
-!Malware Detection Demo
+!Malware_Detection Demo
 
 This demo showcases:
 - Hash scanning
 - File classification (benign vs. malware)
 - System status updates
 - Theme toggling and navigation
+
 
 
 
