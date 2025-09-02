@@ -63,13 +63,14 @@ Shareable, extensible, and ready for integration into your workflow.**
 
 ## 🔍 Malware Detection System Demo
 
-![](https://github.com/Malware_Detection/Demo.gif)
+![Demo](https://github.com/hereiscy/Malware_Detection/blob/main/Demo.gif?raw=true)
 
 This demo showcases:
 - Hash scanning
 - File classification (benign vs. malware)
 - System status updates
 - Theme toggling and navigation
+
 
 
 
