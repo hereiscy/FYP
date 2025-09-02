@@ -63,6 +63,16 @@ Shareable, extensible, and ready for integration into your workflow.**
 
 ## 🔍 Malware Detection System Demo
 
-!Demo
+## 🔍 Malware Detection System Demo
 
-This demo showcases key features including hash scanning, file classification, system status updates, and theme toggling.
+<div style="overflow-x: auto; width: 100%;">
+  Demo.gif
+</div>
+
+This demo showcases:
+- Hash scanning
+- File classification (benign vs. malware)
+- System status updates
+- Theme toggling and navigation
+
+
